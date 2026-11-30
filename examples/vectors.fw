@@ -1,4 +1,4 @@
-# Built-in vectors, slices, named arguments, and the new assignment forms (Flywheel 2.29 to 2.31).
+# Built-in vectors, slices, named arguments, and the new assignment forms (Flywheel 2.29 to 2.32).
 var spawn = <vector3 x=1 y=2 z=3>
 var goal = vector3(x=4, y=2, z=5)
 print spawn, goal, spawn == vector3(1, 2, 3)
@@ -20,6 +20,12 @@ print vector4().ana(3).kata().forward()
 
 # Components are doubles, and the markup can give them in order (Flywheel 2.30).
 print <vector2 1.5 -2> * 2, <vector3 44 11 {spawn.z}>, vector2(1, 1) / 4
+
+# Geometry (Flywheel 2.32): normalized, lerp, toward, limited, reflected, angle_to, and more.
+var aim = <vector3 3 4 0>
+aim .= normalized()
+print aim, <vector2 0 0>.lerp(<vector2 10 4>, 0.25), <vector2 0 0>.toward(<vector2 3 4>, 2)
+print <vector2 0 1>.angle(), vector2.from_angle(0), <vector3 1 0 0>.angle_to(<vector3 0 0 1>)
 
 # Slices of integers: a:b counts from a up to b (not included).
 var text = "hello world"
