@@ -80,7 +80,7 @@ Flywheel runtime error: NumericError: division by zero
 lines. Records are kept in `$XDG_STATE_HOME/flywheel.js/errors` (by default `~/.local/state`;
 `%LOCALAPPDATA%` on Windows); `-s` code is not recorded.
 
-Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export), `db` (debug), `s` (serve), `d` (desktop), `h`/`help`/`--help`, and `v`/`version`/`--version` (`npx flywheel-js r main.fw`). `build`, `test`, `format`, `doc`, `lsp`, `update`, and `--web` (and their aliases) need the Flywheel compiler and say so. For a page, load flywheel.js itself (below); `flywheel --web` compiles a program to WebAssembly instead (Flywheel 2.33).
+Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export), `db` (debug), `s` (serve), `d` (desktop), `h`/`help`/`--help`, and `v`/`version`/`--version` (`npx flywheel-js r main.fw`). `build`, `test`, `format`, `doc`, `lsp`, `update`, and `--web` (and their aliases, such as `-w`) need the Flywheel compiler and say so. For a page, load flywheel.js itself (below); `flywheel --web` compiles a program to WebAssembly instead (Flywheel 2.33).
 
 ## API
 

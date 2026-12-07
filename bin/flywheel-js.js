@@ -27,7 +27,7 @@ const argv = process.argv.slice(2);
 // Short aliases, as in the Flywheel compiler; fmt is the old name of format.
 const aliases = { r: "run", b: "build", c: "check", d: "desktop", s: "serve", e: "export", db: "debug",
   t: "test", f: "format", fmt: "format", u: "update", h: "help", "-h": "help", "--help": "help",
-  v: "version", "-v": "version", "--version": "version", "--web": "web" };
+  v: "version", "-v": "version", "--version": "version", "--web": "web", "-w": "web", w: "web" };
 const given = argv.shift();
 const commands = new Set(["run", "build", "check", "desktop", "serve", "export", "debug", "test", "format", "doc",
   "lsp", "update", "web", "help", "version", "repl"]);
@@ -40,7 +40,7 @@ const usageText =
   "       flywheel-js --error|-E <file.fw>   the last error file.fw stopped with (locations, no source)\n" +
   "       flywheel-js repl | help|h|--help | version|v|--version\n" +
   "`flywheel-js SOURCE [arguments]` runs SOURCE.\n" +
-  "build (b), test (t), format (fmt, f), doc, lsp, update (u), and web (--web) need the Flywheel compiler.";
+  "build (b), test (t), format (fmt, f), doc, lsp, update (u), and web (w, -w, --web) need the Flywheel compiler.";
 const usage = () => {
   console.error(usageText);
   process.exit(2);
