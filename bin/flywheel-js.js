@@ -27,19 +27,12 @@ const argv = process.argv.slice(2);
 // Short aliases, as in the Flywheel compiler; fmt is the old name of format.
 const aliases = { r: "run", b: "build", c: "check", d: "desktop", s: "serve", e: "export", db: "debug",
   t: "test", f: "format", fmt: "format", u: "update", h: "help", "-h": "help", "--help": "help",
-  v: "version", "-v": "version", "--version": "version" };
+  v: "version", "-v": "version", "--version": "version", "--web": "web" };
 const given = argv.shift();
 const commands = new Set(["run", "build", "check", "desktop", "serve", "export", "debug", "test", "format", "doc",
-  "lsp", "update", "help", "version", "repl"]);
+  "lsp", "update", "web", "help", "version", "repl"]);
 let cmd = Object.hasOwn(aliases, given) ? aliases[given] : given;
 if (given === "-E" || given === "--error") cmd = "error";
-// `flywheel-js SOURCE [arguments]` runs SOURCE with every later argument; `flywheel-js -s CODE` runs code
-if (given !== undefined && !commands.has(cmd) && cmd !== "error") {
-  if (given === "-s" || given === "--source") argv.unshift(given);
-  else if (!given.startsWith("-")) { argv.unshift(given, "--"); if (argv[2] === "--") argv.splice(2, 1); }
-  else usage();
-  cmd = "run";
-}
 const usageText =
   "usage: flywheel-js run|r, check|c, debug|db <file.fw | -s CODE> [-- args]\n" +
   "       flywheel-js export|e <file.fw | -s CODE> <output> [args]\n" +
@@ -47,11 +40,18 @@ const usageText =
   "       flywheel-js --error|-E <file.fw>   the last error file.fw stopped with (locations, no source)\n" +
   "       flywheel-js repl | help|h|--help | version|v|--version\n" +
   "`flywheel-js SOURCE [arguments]` runs SOURCE.\n" +
-  "build (b), test (t), format (fmt, f), doc, lsp, and update (u) need the Flywheel compiler.";
+  "build (b), test (t), format (fmt, f), doc, lsp, update (u), and web (--web) need the Flywheel compiler.";
 const usage = () => {
   console.error(usageText);
   process.exit(2);
 };
+// `flywheel-js SOURCE [arguments]` runs SOURCE with every later argument; `flywheel-js -s CODE` runs code
+if (given !== undefined && !commands.has(cmd) && cmd !== "error") {
+  if (given === "-s" || given === "--source") argv.unshift(given);
+  else if (!given.startsWith("-")) { argv.unshift(given, "--"); if (argv[2] === "--") argv.splice(2, 1); }
+  else usage();
+  cmd = "run";
+}
 const readStdin = () => {
   if (process.stdin.isTTY) return [];
   try { return fs.readFileSync(0, "utf8").split(/\r?\n/).filter((l, i, a) => i < a.length - 1 || l !== ""); }
@@ -154,6 +154,10 @@ if (cmd === "error") {
   console.log("flywheel " + Flywheel.version);
 } else if (cmd === "help") {
   console.log(usageText);
+} else if (cmd === "web") {
+  // flywheel --web compiles to WebAssembly; flywheel.js already runs in a page (see README: Browser)
+  console.error("flywheel-js: `--web` needs the Flywheel compiler: use `flywheel --web FILE`, or load flywheel.js in a page");
+  process.exit(2);
 } else if (["build", "test", "format", "doc", "lsp", "update"].includes(cmd)) {
   console.error(`flywheel-js: \`${cmd}\` needs the Flywheel compiler: use \`flywheel ${cmd}\``);
   process.exit(2);

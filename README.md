@@ -10,7 +10,7 @@ The real compiler is C++ on LLVM and produces native executables. flywheel.js is
 - the built-in `vector2`, `vector3`, and `vector4` types (`vector3(1, 2, 3)`, `vector3(x=1, y=2, z=3)`, `<vector3 x=1 y=2 z=3>`, `<vector3 1 2.5 3>`; components are `double`s, Flywheel 2.30) with their moves (`up`/`north`, `forward`, `ana`, `movex(n)`, ...) and `a..b` ranges between them (a tuple; Flywheel 2.31); `slice`s (`a:b`, `a:b:step`, `text[:5]`, `xs[-2:]`, `xs[::-1]`, `operator :` and slices in `operator []`); named arguments (`f(1, step=2)`); `x .= f()` (`x = x.f()`), `x++`/`x--`, and `**`/`**=` (Flywheel 2.29)
 - `struct` value types (copied on assignment: a field write stores a changed copy), `2 * v` with a struct's operator, and the `vecmath` library module (`Mat4` and `Quat` over the built-in `vector3` and `vector4`)
 - importing local modules under Node (or with a `readFile` option): `import helpers`, `import "lib/util.fw"`, relative imports (`import .rules`, `import ..shared.util`), the project root (`import @lib.ui`), groups (`import ui.{button, slider as s}`), and directory modules (`import ui` loads `ui/ui.fw`), with `private` declarations hidden from importers
-- `x if condition else y`, and `spawn call` (no threads: the call runs at once and `join()` returns its result)
+- `x if condition else y`, and `spawn call` (no threads: the call runs at once and `join()` returns its result or re-raises its error, as in the compiler's `--web` builds)
 - `deep_copy(value)`, which copies everything a value reaches in one call (for saving and restoring a whole state; Flywheel 2.26), and `random.Generator(seed)`, a generator with its own state that gives the same numbers as the compiler's for the same seed
 - the built-in names `__file__`, `__dir__`, `__line__`, `__args__`, `__version__` (this interpreter's version), `__flywheel__` (the Flywheel version it follows), `__impl__` (`"js"`), `__os__` (`"browser"` outside Node), and `__arch__`; `Flywheel.run(code, { file })` sets `__file__`, which otherwise is `name`
 - the `math` and `random` modules, the `hot` module (`hot.reload()` and `hot.enabled()` are always `false`: hot reload is the compiler's `--hot`), and the `cogwheel` library module ([Cogwheel](https://github.com/pmorphia/cogwheel) Markdown configuration; `confile` and `save` need Node)
@@ -80,7 +80,7 @@ Flywheel runtime error: NumericError: division by zero
 lines. Records are kept in `$XDG_STATE_HOME/flywheel.js/errors` (by default `~/.local/state`;
 `%LOCALAPPDATA%` on Windows); `-s` code is not recorded.
 
-Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export), `db` (debug), `s` (serve), `d` (desktop), `h`/`help`/`--help`, and `v`/`version`/`--version` (`npx flywheel-js r main.fw`). `build`, `test`, `format`, `doc`, `lsp`, and `update` (and their aliases) need the Flywheel compiler and say so.
+Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export), `db` (debug), `s` (serve), `d` (desktop), `h`/`help`/`--help`, and `v`/`version`/`--version` (`npx flywheel-js r main.fw`). `build`, `test`, `format`, `doc`, `lsp`, `update`, and `--web` (and their aliases) need the Flywheel compiler and say so. For a page, load flywheel.js itself (below); `flywheel --web` compiles a program to WebAssembly instead (Flywheel 2.33).
 
 ## API
 
