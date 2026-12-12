@@ -4,7 +4,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const dir = process.argv[2] || path.join(__dirname, "..", "..", "fw", "flywheel", "stdlib", "fw");
-const LIBRARIES = ["cogwheel", "random", "_prelude", "vecmath"];
+const LIBRARIES = ["cogwheel", "random", "_prelude", "vecmath", "xml", "markdown", "bench", "ansi", "cli"];
 const file = path.join(__dirname, "..", "flywheel.js");
 const src = fs.readFileSync(file, "utf8");
 const begin = "/* BEGIN LIBRARIES */\n", end = "/* END LIBRARIES */";

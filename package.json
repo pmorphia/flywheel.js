@@ -1,6 +1,6 @@
 {
   "name": "flywheel.js",
-  "version": "2.16.0-beta.16",
+  "version": "2.17.0-beta.17",
   "description": "The Flywheel language in JavaScript: a browser and Node interpreter for learning and prototyping.",
   "main": "flywheel.js",
   "bin": { "flywheel-js": "bin/flywheel-js.js" },

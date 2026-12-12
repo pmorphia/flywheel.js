@@ -1,0 +1,39 @@
+# Parameters without parentheses, <html.h1> after a plain `import html`, and library modules
+# written in Flywheel: xml, markdown, ansi, cli, bench, and the lowercase library types.
+import html
+import xml
+import markdown
+import ansi
+import cli
+import encoding
+import random
+import vecmath.*
+
+function area int width, int height returns int
+    return width * height
+end
+
+function greet string who
+    print "hello {who}"
+end
+
+print area(3, 4)
+greet "flywheel.js"
+print <html.div><html.h1>Title</html.h1><html.br><html.p>text</html.p></html.div>
+
+var doc = xml.parse("<feed><entry id=\"1\"><title>Hi &amp; bye</title></entry></feed>")
+for entry in doc.all("entry") do
+    print entry.get("id"), entry.child("title").text()
+end
+print markdown.render("# Notes\n\nSome *em* and `code`.")
+print ansi.strip(ansi.bold(ansi.red("plain")))
+
+var app = cli.app("notes", "keeps notes")
+app.flag("verbose", "v", "talk more")
+app.option("tag", "t", "a tag", "misc")
+var parsed = app.parse(["-v", "--tag", "work"])
+print parsed.flag("verbose"), parsed.get("tag")
+
+print encoding.byte_length("héllo"), encoding.byte_at("abc", 1), encoding.byte_slice("hello", 1, 3)
+print random.generator(7).integer(1, 100) == random.Generator(7).integer(1, 100)
+print mat4.identity() == Mat4.identity()

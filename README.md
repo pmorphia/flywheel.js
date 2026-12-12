@@ -4,7 +4,7 @@ The [Flywheel](https://github.com/fwlang/flywheel) language in JavaScript. One d
 
 It powers the playground at **[flywheel.polymorphia.dev](https://flywheel.polymorphia.dev)**.
 
-The real compiler is C++ on LLVM and produces native executables. flywheel.js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.16 (beta-16)**. It supports:
+The real compiler is C++ on LLVM and produces native executables. flywheel.js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.17 (beta-17)**. It supports:
 
 - classes with `constructor`/`destructor`, `public`/`private`/`protected` and `static` members, multiple inheritance (C3 order, `super.method`, `super.Base.method`), interfaces, decorators (`memoize function f`, `register class C`), and components, including `void component Icon = ...`, used like `<br>` as `<Icon name="star">` with no closing tag
 - the built-in `vector2`, `vector3`, and `vector4` types (`vector3(1, 2, 3)`, `vector3(x=1, y=2, z=3)`, `<vector3 x=1 y=2 z=3>`, `<vector3 1 2.5 3>`; components are `double`s, Flywheel 2.30) with their moves (`up`/`north`, `forward`, `ana`, `movex(n)`, ...) and `a..b` ranges between them (a tuple; Flywheel 2.31); `slice`s (`a:b`, `a:b:step`, `text[:5]`, `xs[-2:]`, `xs[::-1]`, `operator :` and slices in `operator []`); named arguments (`f(1, step=2)`); `x .= f()` (`x = x.f()`), `x++`/`x--`, and `**`/`**=` (Flywheel 2.29)
@@ -14,6 +14,9 @@ The real compiler is C++ on LLVM and produces native executables. flywheel.js is
 - `deep_copy(value)`, which copies everything a value reaches in one call (for saving and restoring a whole state; Flywheel 2.26), and `random.Generator(seed)`, a generator with its own state that gives the same numbers as the compiler's for the same seed
 - the built-in names `__file__`, `__dir__`, `__line__`, `__args__`, `__version__` (this interpreter's version), `__flywheel__` (the Flywheel version it follows), `__impl__` (`"js"`), `__os__` (`"browser"` outside Node), and `__arch__`; `Flywheel.run(code, { file })` sets `__file__`, which otherwise is `name`
 - the `math` and `random` modules, the `hot` module (`hot.reload()` and `hot.enabled()` are always `false`: hot reload is the compiler's `--hot`), and the `cogwheel` library module ([Cogwheel](https://github.com/pmorphia/cogwheel) Markdown configuration; `confile` and `save` need Node)
+- the library modules `xml`, `markdown`, `ansi`, `cli`, `bench`, and `vecmath`, and `io` (`write`, `write_error`, `flush`, `read_line`, `read_all`); library types are lowercase (`random.generator`, `vecmath.mat4`), and the capitalized names of earlier versions still work
+- functions declared without parentheses (`function area int width, int height returns int`), and `<html.h1>` after a plain `import html`
+- `encoding.byte_length`, `byte_at`, `byte_slice`, `byte`, and `xor`, over a string's UTF-8 bytes (a JavaScript string cannot hold raw bytes, so a result that is not valid UTF-8 keeps one character per byte)
 - enums with data, `match` statements and expressions (`case p => value`, Flywheel 2.24), `unless` (`if not`), `otherwise` null fallbacks (`a otherwise b`, formerly `??`, Flywheel 2.25), generics (erased) and nullable values
 - closures, format specs (`{x:,.2f}`, `{n:#x}`, …), collections, `Result`s, `defer`, and error handling with typed and named errors (`throw "Name" with "message"`, `catch "Name" e`), and `assert`
 - `<json>…</json>` literals, string imports (`import "math"`), top-level `return`, and the `json.load/dump/loads/dumps`, `time.delay/millis/elapsed/today/clock/timestamp` helpers
@@ -90,9 +93,10 @@ Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export)
 | `opts` | `print(line)`, `error(line)`, `stdin` (array of lines for `input()`), `name` (file name used in messages), `args` (array for `os.args()`), `maxSteps`, `color` (ANSI colors in tracebacks), `diagnostic(report)` (receives tracebacks and compile errors as plain objects instead of `error` receiving their text), `file` (the program's absolute path: imports of local modules start there), `readFile(path)` (the text of a file, or `null`; Node's `fs` by default), `isDirectory(path)` and `listDirectory(path)` (for directory modules and suggestions of close names) |
 | `Flywheel.formatDiagnostic(report, { color, source })` | The text of a report: `{ kind: "runtime" \| "compile", type, message, frames: [{ file, fn, line, col, sline, scol, eline, ecol, text }] }`, innermost frame first. `line:col` is the failing node, `sline:scol`..`eline:ecol` its expression, `text` the source line; `source: false` leaves the source lines out. |
 | `Flywheel.parse(code, name)` | Parses only. Throws `Flywheel.CompileError` with `line` and `col`. |
+| `Flywheel.bareCalls(code)` | The calls written without parentheses (`print 123`): `[{ from, to }]`, the offsets where `(` and `)` would go. Editors draw them as ghost parentheses. |
 | `new Flywheel.Session(opts)` | A REPL session whose `exec(code)` keeps its variables between calls. |
 | `interp.callFromHost(fn, args)` | Calls a Flywheel function, such as an `onclick={f}` handler, after the run. It returns the error's traceback text (or passes the report to `opts.diagnostic`) or `null`. |
-| `Flywheel.version` | `"2.16 (beta-16) flywheel.js"` |
+| `Flywheel.version` | `"2.17 (beta-17) flywheel.js"` |
 
 ## Tests
 
