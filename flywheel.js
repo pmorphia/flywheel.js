@@ -1702,10 +1702,11 @@ function parse(text, name) {
   return P.program();
 }
 // The calls written without parentheses (`print 123`): [{ from, to }] offsets into `text` where
-// `(` and `)` would go. A syntax error ends the list at the statement before it.
+// `(` and `)` would go. A syntax error ends the list at the statement before it; text that does
+// not tokenize (an unfinished string or tag) gives null.
 function bareCalls(text) {
   let toks;
-  try { toks = tokenize(new Source(text, "main.fw"), 0, false).toks; } catch (e) { return []; }
+  try { toks = tokenize(new Source(text, "main.fw"), 0, false).toks; } catch (e) { return null; }
   const P = new Parser(new Source(text, "main.fw"), toks, true);
   P.bareCalls = [];
   try { P.program(); } catch (e) { if (!(e instanceof CompileError)) throw e; }
